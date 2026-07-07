@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import 'core/theme/app_theme.dart';
+import 'features/splash/presentation/splash_screen.dart';
 
 void main() {
   runApp(const TogetherToInfinityApp());
@@ -14,17 +16,7 @@ class TogetherToInfinityApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Together, To Infinity',
       theme: AppTheme.lightTheme,
-      home: Scaffold(
-        body: Center(
-          child: Text(
-            'Together, To Infinity ❤️',
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-      ),
+      home: const SplashScreen(),
     );
   }
 }

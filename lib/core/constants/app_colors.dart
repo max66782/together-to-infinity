@@ -11,6 +11,7 @@ class AppColors {
   // Background Colors
   static const Color background = Color(0xFFFFFBFF);
   static const Color surface = Colors.white;
+  static const Color splashBackground = Color(0xFF0F0F1A);
 
   // Text Colors
   static const Color textPrimary = Color(0xFF2D2D2D);

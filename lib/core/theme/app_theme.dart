@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   AppTheme._();
@@ -22,16 +23,21 @@ class AppTheme {
         foregroundColor: AppColors.textPrimary,
       ),
 
-      textTheme: const TextTheme(
-        headlineLarge: TextStyle(
-          color: AppColors.textPrimary,
+      textTheme: TextTheme(
+        headlineLarge: GoogleFonts.cormorantGaramond(
+          fontSize: 40,
           fontWeight: FontWeight.bold,
-        ),
-        bodyLarge: TextStyle(
           color: AppColors.textPrimary,
         ),
-        bodyMedium: TextStyle(
+        bodyLarge: GoogleFonts.inter(
+          fontSize: 16,
+          color: AppColors.textPrimary,
+          height: 1.6,
+        ),
+        bodyMedium: GoogleFonts.inter(
+          fontSize: 14,
           color: AppColors.textSecondary,
+          height: 1.6,
         ),
       ),
     );
