@@ -8,6 +8,9 @@ class AnimatedStoryChapterCard extends StatelessWidget {
   final String subtitle;
   final String description;
   final String imagePath;
+  final String location;
+  final String date;
+  final String quote;
 
   const AnimatedStoryChapterCard({
     super.key,
@@ -17,6 +20,9 @@ class AnimatedStoryChapterCard extends StatelessWidget {
     required this.subtitle,
     required this.description,
     required this.imagePath,
+    required this.location,
+    required this.date,
+    required this.quote,
   });
 
   @override
@@ -40,6 +46,9 @@ class AnimatedStoryChapterCard extends StatelessWidget {
         subtitle: subtitle,
         description: description,
         imagePath: imagePath,
+        location: location,
+        date: date,
+        quote: quote,
       ),
     );
   }
