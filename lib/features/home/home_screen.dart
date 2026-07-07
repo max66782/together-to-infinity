@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../story/story_screen.dart';
+import '../gallery/gallery_screen.dart';
 
 class HomeButton extends StatelessWidget {
   final String title;
@@ -108,7 +109,18 @@ class HomeScreen extends StatelessWidget {
                   },
                 ),
                 const SizedBox(height: 16),
-                const HomeButton(title: 'Memories (Coming Soon)', icon: Icons.photo_library_outlined),
+                HomeButton(
+                  title: 'Our Memories',
+                  icon: Icons.photo_library_outlined,
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const GalleryScreen(),
+                      ),
+                    );
+                  },
+                ),
                 const SizedBox(height: 16),
                 const HomeButton(title: 'Love Letters (Coming Soon)', icon: Icons.mail_outline),
                 const SizedBox(height: 16),
