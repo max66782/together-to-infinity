@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
+import '../../services/audio_service.dart';
 
 class MusicScreen extends StatefulWidget {
   const MusicScreen({super.key});
@@ -9,32 +10,50 @@ class MusicScreen extends StatefulWidget {
 }
 
 class _MusicScreenState extends State<MusicScreen> {
-  final AudioPlayer _player = AudioPlayer();
+  final AudioPlayer _player = AudioService.instance.player;
   bool _isPlaying = false;
-  bool _isLoaded = false;
+  Duration _position = Duration.zero;
+  Duration _duration = Duration.zero;
 
   @override
-  void dispose() {
-    _player.dispose();
-    super.dispose();
+  void initState() {
+    super.initState();
+
+    _player.positionStream.listen((position) {
+      if (!mounted) return;
+      setState(() {
+        _position = position;
+      });
+    });
+
+    _player.durationStream.listen((duration) {
+      if (!mounted || duration == null) return;
+      setState(() {
+        _duration = duration;
+      });
+    });
+
+    _player.playerStateStream.listen((state) {
+      if (!mounted) return;
+      setState(() {
+        _isPlaying = state.playing;
+      });
+    });
   }
 
+
   Future<void> _togglePlayback() async {
-    if (!_isLoaded) {
-      await _player.setAsset('assets/audio/perfect.mp3');
-      _isLoaded = true;
-    }
-
     if (_player.playing) {
-      await _player.pause();
+      await AudioService.instance.pause();
     } else {
-      await _player.play();
+      await AudioService.instance.play();
     }
+  }
 
-    if (!mounted) return;
-    setState(() {
-      _isPlaying = _player.playing;
-    });
+  String _formatDuration(Duration duration) {
+    final minutes = duration.inMinutes;
+    final seconds = duration.inSeconds % 60;
+    return '$minutes:${seconds.toString().padLeft(2, '0')}';
   }
 
   @override
@@ -74,13 +93,52 @@ class _MusicScreenState extends State<MusicScreen> {
             ),
             child: Column(
               children: [
-                const CircleAvatar(
-                  radius: 70,
-                  backgroundColor: Color(0xFF5E3B76),
-                  child: Icon(
-                    Icons.music_note_rounded,
-                    color: Colors.white,
-                    size: 70,
+                Container(
+                  width: 180,
+                  height: 180,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(24),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Color(0xFF8E6CCF),
+                        Color(0xFF5E3B76),
+                      ],
+                    ),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Colors.black38,
+                        blurRadius: 20,
+                        offset: Offset(0, 10),
+                      ),
+                    ],
+                  ),
+                  child: const Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.favorite_rounded,
+                        color: Colors.white,
+                        size: 44,
+                      ),
+                      SizedBox(height: 12),
+                      Text(
+                        'Together',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        'To Infinity',
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontSize: 18,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 28),
@@ -101,11 +159,46 @@ class _MusicScreenState extends State<MusicScreen> {
                   ),
                 ),
                 const SizedBox(height: 28),
-                const LinearProgressIndicator(
-                  value: 0.35,
-                  minHeight: 6,
-                  backgroundColor: Color(0xFF3D2C5A),
-                  valueColor: AlwaysStoppedAnimation(Color(0xFFE5D4F5)),
+                SliderTheme(
+                  data: SliderTheme.of(context).copyWith(
+                    trackHeight: 4,
+                    thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
+                    overlayShape: const RoundSliderOverlayShape(overlayRadius: 14),
+                    activeTrackColor: const Color(0xFFE5D4F5),
+                    inactiveTrackColor: const Color(0xFF3D2C5A),
+                    thumbColor: const Color(0xFFE5D4F5),
+                  ),
+                  child: Slider(
+                    value: _duration.inMilliseconds == 0
+                        ? 0
+                        : _position.inMilliseconds.clamp(0, _duration.inMilliseconds).toDouble(),
+                    max: _duration.inMilliseconds == 0
+                        ? 1
+                        : _duration.inMilliseconds.toDouble(),
+                    onChanged: (value) async {
+                      await _player.seek(Duration(milliseconds: value.toInt()));
+                    },
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      _formatDuration(_position),
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 13,
+                      ),
+                    ),
+                    Text(
+                      _formatDuration(_duration),
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 36),
                 Row(
