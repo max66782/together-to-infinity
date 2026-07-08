@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../story/story_screen.dart';
 import '../gallery/gallery_screen.dart';
+import '../love_letter/love_letter_screen.dart';
 
 class HomeButton extends StatelessWidget {
   final String title;
@@ -122,7 +123,18 @@ class HomeScreen extends StatelessWidget {
                   },
                 ),
                 const SizedBox(height: 16),
-                const HomeButton(title: 'Love Letters (Coming Soon)', icon: Icons.mail_outline),
+                HomeButton(
+                  title: 'Love Letter',
+                  icon: Icons.mail_outline,
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const LoveLetterScreen(),
+                      ),
+                    );
+                  },
+                ),
                 const SizedBox(height: 16),
                 const HomeButton(title: 'Time Together (Coming Soon)', icon: Icons.schedule_outlined),
                 const SizedBox(height: 16),
