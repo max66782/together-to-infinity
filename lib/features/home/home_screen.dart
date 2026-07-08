@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../story/story_screen.dart';
 import '../gallery/gallery_screen.dart';
 import '../love_letter/love_letter_screen.dart';
+import '../music/music_screen.dart';
 
 class HomeButton extends StatelessWidget {
   final String title;
@@ -138,9 +139,17 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 const HomeButton(title: 'Time Together (Coming Soon)', icon: Icons.schedule_outlined),
                 const SizedBox(height: 16),
-                const HomeButton(
-                  title: 'Our Playlist (Coming Soon)',
+                HomeButton(
+                  title: 'Our Playlist',
                   icon: Icons.music_note_outlined,
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const MusicScreen(),
+                      ),
+                    );
+                  },
                 ),
                 const SizedBox(height: 16),
                 const HomeButton(
